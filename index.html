@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechnoStore — Компьютеры и аксессуары</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f35;
+            --bg-card-hover: #222845;
+            --text-primary: #e8eaf6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-cyan: #00e5ff;
+            --accent-blue: #4d7cf5;
+            --accent-purple: #a855f7;
+            --accent-gradient: linear-gradient(135deg, #00e5ff, #4d7cf5);
+            --accent-gradient-2: linear-gradient(135deg, #4d7cf5, #a855f7);
+            --neon-glow: 0 0 20px rgba(0, 229, 255, 0.3);
+            --neon-glow-strong: 0 0 40px rgba(0, 229, 255, 0.5);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 229, 255, 0.4);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo__icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo__text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav__list {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav__link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav__link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border: none;
+            background: none;
+        }
+
+        .burger__line {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero__bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 229, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(77, 124, 245, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 60%);
+        }
+
+        .hero__grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero__badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .hero__title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero__title span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero__subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 520px;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: var(--font-stack);
+        }
+
+        .btn--primary {
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.5);
+        }
+
+        .btn--secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn--secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero__visual {
+            position: absolute;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero__orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .hero__orb--1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 229, 255, 0.15);
+            top: 10%;
+            left: 20%;
+        }
+
+        .hero__orb--2 {
+            width: 200px;
+            height: 200px;
+            background: rgba(168, 85, 247, 0.12);
+            bottom: 20%;
+            right: 10%;
+        }
+
+        .hero__orb--3 {
+            width: 150px;
+            height: 150px;
+            background: rgba(77, 124, 245, 0.1);
+            top: 50%;
+            left: 50%;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section__label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .section__title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section__subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about__content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about__text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about__gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .about__img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            height: 220px;
+            display: block;
+        }
+
+        .about__stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 229, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .stat-card__number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-card__label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== CATALOG ===== */
+        .catalog__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), var(--neon-glow);
+            background: var(--bg-card-hover);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card__icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-card__icon {
+            background: rgba(0, 229, 255, 0.12);
+            box-shadow: var(--neon-glow);
+        }
+
+        .product-card__title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-card__desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .product-card__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .product-card__price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .product-card__btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .product-card__btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            transform: scale(1.1);
+        }
+
+        /* ===== PROMOTIONS ===== */
+        .promos {
+            background: var(--bg-secondary);
+        }
+
+        .promos__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .promo-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .promo-card--1 {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(77, 124, 245, 0.08));
+            border-color: rgba(0, 229, 255, 0.15);
+        }
+
+        .promo-card--2 {
+            background: linear-gradient(135deg, rgba(77, 124, 245, 0.08), rgba(168, 85, 247, 0.08));
+            border-color: rgba(77, 124, 245, 0.15);
+        }
+
+        .promo-card--3 {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(0, 229, 255, 0.08));
+            border-color: rgba(168, 85, 247, 0.15);
+        }
+
+        .promo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .promo-card__badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .promo-card--1 .promo-card__badge {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .promo-card--2 .promo-card__badge {
+            background: rgba(77, 124, 245, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .promo-card--3 .promo-card__badge {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .promo-card__title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .promo-card__text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .promo-card__discount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== BONUS ===== */
+        .bonus__content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .bonus__info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .bonus__info p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .bonus__levels {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .bonus-level {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .bonus-level:hover {
+            border-color: rgba(0, 229, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .bonus-level__icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .bonus-level--bronze .bonus-level__icon {
+            background: rgba(205, 127, 50, 0.15);
+        }
+
+        .bonus-level--silver .bonus-level__icon {
+            background: rgba(192, 192, 192, 0.15);
+        }
+
+        .bonus-level--gold .bonus-level__icon {
+            background: rgba(255, 215, 0, 0.15);
+        }
+
+        .bonus-level--platinum .bonus-level__icon {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .bonus-level__info {
+            flex: 1;
+        }
+
+        .bonus-level__name {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .bonus-level__desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .bonus-level__cashback {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .bonus__rules {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+        }
+
+        .bonus__rules h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .bonus__rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bonus__rules-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .bonus__rules-list li::before {
+            content: '✓';
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 229, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+            margin-top: 2px;
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts {
+            background: var(--bg-secondary);
+        }
+
+        .contacts__content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contacts__info {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-item__icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item__label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-item__value {
+            font-size: 1rem;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: rgba(0, 229, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+        }
+
+        .contact-form h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: var(--font-stack);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .form-status {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            min-height: 1.2em;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer__text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero__visual {
+                width: 350px;
+                height: 350px;
+                right: -10%;
+            }
+
+            .catalog__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promos__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promos__grid .promo-card:last-child {
+                grid-column: 1 / -1;
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav__list {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 26, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav__list.active {
+                display: flex;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .burger.active .burger__line:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .burger.active .burger__line:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger.active .burger__line:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 60px 0 80px;
+            }
+
+            .hero__visual {
+                display: none;
+            }
+
+            .hero__title {
+                font-size: clamp(1.9rem, 8vw, 2.4rem);
+            }
+
+            .about__content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about__gallery {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .catalog__grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .promos__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promos__grid .promo-card:last-child {
+                grid-column: span 1;
+                max-width: 100%;
+            }
+
+            .bonus__content {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts__content {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section__header {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about__stats {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                padding: 24px 20px;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+
+            .bonus__rules {
+                padding: 24px;
+            }
+
+            .about__img {
+                height: auto;
+                aspect-ratio: 16 / 10;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#hero" class="logo">
+                <div class="logo__icon">⚡</div>
+                <span class="logo__text">TechnoStore</span>
+            </a>
+            <nav class="nav">
+                <ul class="nav__list" id="navList">
+                    <li><a href="#catalog" class="nav__link">Каталог</a></li>
+                    <li><a href="#about" class="nav__link">О нас</a></li>
+                    <li><a href="#promos" class="nav__link">Акции</a></li>
+                    <li><a href="#bonus" class="nav__link">Бонусы</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="burger" id="burger" aria-label="Меню">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero__bg"></div>
+        <div class="hero__grid"></div>
+        <div class="hero__visual">
+            <div class="hero__orb hero__orb--1"></div>
+            <div class="hero__orb hero__orb--2"></div>
+            <div class="hero__orb hero__orb--3"></div>
+        </div>
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__badge">Новая коллекция 2026</div>
+                <h1 class="hero__title">Технологии, которые <span>меняют стиль жизни</span></h1>
+                <p class="hero__subtitle">Премиальная периферия и комплектующие для геймеров, профессионалов и всех, кто ценит качество. Бесплатная доставка от 5 000 ₽.</p>
+                <div class="hero__actions">
+                    <a href="#catalog" class="btn btn--primary">Перейти в каталог →</a>
+                    <a href="#promos" class="btn btn--secondary">Смотреть акции</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__label">О компании</span>
+                <h2 class="section__title">История TechnoStore</h2>
+                <p class="section__subtitle">Мы помогаем людям находить идеальные технологии с 2015 года</p>
+            </div>
+            <div class="about__gallery animate-on-scroll">
+                <img class="about__img" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Механическая клавиатура с подсветкой" loading="lazy" width="800" height="600">
+                <img class="about__img" src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" alt="Игровая компьютерная мышь" loading="lazy" width="800" height="600">
+                <img class="about__img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Игровые наушники" loading="lazy" width="800" height="600">
+            </div>
+            <div class="about__content">
+                <div class="about__text animate-on-scroll">
+                    <p>TechnoStore начался с маленькой мастерской по сборке компьютеров. Основатели — два друга-энтузиаста, которые верили, что качественная техника должна быть доступной каждому.</p>
+                    <p>За 11 лет мы выросли в крупный магазин с широким ассортиментом периферии, комплектующих и аксессуаров. Наша команда тщательно отбирает каждый товар, чтобы вы получали только лучшее.</p>
+                    <p>Сегодня мы обслуживаем более 50 000 клиентов по всей России и продолжаем развиваться, чтобы предложить вам новейшие технологии по честным ценам.</p>
+                </div>
+                <div class="about__stats animate-on-scroll">
+                    <div class="stat-card">
+                        <div class="stat-card__number">11+</div>
+                        <div class="stat-card__label">Лет на рынке</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__number">50K+</div>
+                        <div class="stat-card__label">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__number">2000+</div>
+                        <div class="stat-card__label">Товаров в каталоге</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__number">24/7</div>
+                        <div class="stat-card__label">Поддержка онлайн</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="section" id="catalog">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__label">Каталог</span>
+                <h2 class="section__title">Популярные товары</h2>
+                <p class="section__subtitle">Лучшие решения для работы, учёбы и гейминга</p>
+            </div>
+            <div class="catalog__grid">
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">⌨️</div>
+                    <h3 class="product-card__title">Механические клавиатуры</h3>
+                    <p class="product-card__desc">RGB-подсветка, переключатели Cherry MX, горячая замена свитчей</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 4 990 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">🖱️</div>
+                    <h3 class="product-card__title">Игровые мыши</h3>
+                    <p class="product-card__desc">Сенсоры до 30 000 DPI, эргономичный дизайн, беспроводные модели</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 2 490 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">🎯</div>
+                    <h3 class="product-card__title">Коврики для мыши</h3>
+                    <p class="product-card__desc">Размеры от S до XXL, микро-текстура, RGB-подсветка по периметру</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 1 290 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">🎧</div>
+                    <h3 class="product-card__title">Наушники</h3>
+                    <p class="product-card__desc">Объёмный звук 7.1, шумоподавление, съёмный микрофон, до 40ч работы</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 6 990 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">🖥️</div>
+                    <h3 class="product-card__title">Мониторы</h3>
+                    <p class="product-card__desc">IPS/VA матрицы, 144–360 Гц, разрешение до 4K, HDR10+</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 24 990 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+                <article class="product-card animate-on-scroll">
+                    <div class="product-card__icon">🔧</div>
+                    <h3 class="product-card__title">Комплектующие</h3>
+                    <p class="product-card__desc">Видеокарты, процессоры, SSD, оперативная память, блоки питания</p>
+                    <div class="product-card__footer">
+                        <span class="product-card__price">от 990 ₽</span>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTIONS -->
+    <section class="section promos" id="promos">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__label">Акции</span>
+                <h2 class="section__title">Специальные предложения</h2>
+                <p class="section__subtitle">Выгодные условия для наших покупателей</p>
+            </div>
+            <div class="promos__grid">
+                <article class="promo-card promo-card--1 animate-on-scroll">
+                    <span class="promo-card__badge">Хит продаж</span>
+                    <h3 class="promo-card__title">Скидка на наушники</h3>
+                    <p class="promo-card__text">При покупке любой пары игровых наушников — скидка 20% на второй аксессуар из категории «Аудио».</p>
+                    <div class="promo-card__discount">−20%</div>
+                </article>
+                <article class="promo-card promo-card--2 animate-on-scroll">
+                    <span class="promo-card__badge">Доставка</span>
+                    <h3 class="promo-card__title">Бесплатная доставка</h3>
+                    <p class="promo-card__text">Оформите заказ от 5 000 ₽ и получите бесплатную курьерскую доставку по всей России за 1–3 дня.</p>
+                    <div class="promo-card__discount">0 ₽</div>
+                </article>
+                <article class="promo-card promo-card--3 animate-on-scroll">
+                    <span class="promo-card__badge">Подарок</span>
+                    <h3 class="promo-card__title">Подарок к заказу</h3>
+                    <p class="promo-card__text">При покупке от 15 000 ₽ — фирменный коврик для мыши TechnoStore в подарок. Количество ограничено!</p>
+                    <div class="promo-card__discount">🎁</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- BONUS -->
+    <section class="section" id="bonus">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__label">Лояльность</span>
+                <h2 class="section__title">Бонусная программа</h2>
+                <p class="section__subtitle">Копите баллы и оплачивайте ими до 30% стоимости заказа</p>
+            </div>
+            <div class="bonus__content">
+                <div class="bonus__info animate-on-scroll">
+                    <h3>Уровни программы</h3>
+                    <p>Чем больше покупок — тем выше ваш статус и больше привилегий. Баллы начисляются автоматически с каждой покупки.</p>
+                    <div class="bonus__levels">
+                        <div class="bonus-level bonus-level--bronze">
+                            <div class="bonus-level__icon">🥉</div>
+                            <div class="bonus-level__info">
+                                <div class="bonus-level__name">Bronze</div>
+                                <div class="bonus-level__desc">Старт программы</div>
+                            </div>
+                            <div class="bonus-level__cashback">3%</div>
+                        </div>
+                        <div class="bonus-level bonus-level--silver">
+                            <div class="bonus-level__icon">🥈</div>
+                            <div class="bonus-level__info">
+                                <div class="bonus-level__name">Silver</div>
+                                <div class="bonus-level__desc">Покупки от 15 000 ₽</div>
+                            </div>
+                            <div class="bonus-level__cashback">5%</div>
+                        </div>
+                        <div class="bonus-level bonus-level--gold">
+                            <div class="bonus-level__icon">🥇</div>
+                            <div class="bonus-level__info">
+                                <div class="bonus-level__name">Gold</div>
+                                <div class="bonus-level__desc">Покупки от 50 000 ₽</div>
+                            </div>
+                            <div class="bonus-level__cashback">7%</div>
+                        </div>
+                        <div class="bonus-level bonus-level--platinum">
+                            <div class="bonus-level__icon">💎</div>
+                            <div class="bonus-level__info">
+                                <div class="bonus-level__name">Platinum</div>
+                                <div class="bonus-level__desc">Покупки от 100 000 ₽</div>
+                            </div>
+                            <div class="bonus-level__cashback">10%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bonus__rules animate-on-scroll">
+                    <h3>Правила программы</h3>
+                    <ul class="bonus__rules-list">
+                        <li>Регистрация бесплатна — достаточно указать email при первом заказе</li>
+                        <li>1 бонус = 1 рубль при оплате следующих покупок</li>
+                        <li>Баллами можно оплатить до 30% стоимости заказа</li>
+                        <li>Бонусы действительны 12 месяцев с момента начисления</li>
+                        <li>В дни рождения — двойные баллы на все покупки</li>
+                        <li>Эксклюзивные скидки и ранний доступ к новинкам для участников</li>
+                        <li>Приглашайте друзей — получайте 500 бонусов за каждого</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section contacts" id="contacts">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__label">Контакты</span>
+                <h2 class="section__title">Свяжитесь с нами</h2>
+                <p class="section__subtitle">Мы всегда рады помочь с выбором и ответить на ваши вопросы</p>
+            </div>
+            <div class="contacts__content">
+                <div class="contacts__info animate-on-scroll">
+                    <div class="contact-item">
+                        <div class="contact-item__icon">📍</div>
+                        <div>
+                            <div class="contact-item__label">Адрес</div>
+                            <div class="contact-item__value">г. Москва, ул. Технологическая, д. 42, стр. 1</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon">🕐</div>
+                        <div>
+                            <div class="contact-item__label">Часы работы</div>
+                            <div class="contact-item__value">Пн–Пт: 9:00–21:00<br>Сб–Вс: 10:00–20:00</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon">📞</div>
+                        <div>
+                            <div class="contact-item__label">Телефон</div>
+                            <div class="contact-item__value">+7 (495) 123-45-67</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon">✉️</div>
+                        <div>
+                            <div class="contact-item__label">Email</div>
+                            <div class="contact-item__value">info@technostore.ru</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="contact-item__label" style="margin-bottom: 12px;">Мы в соцсетях</div>
+                        <div class="socials">
+                            <a href="https://t.me/technostore" class="social-link" aria-label="Telegram" target="_blank" rel="noopener noreferrer">✈️</a>
+                            <a href="https://vk.com/technostore" class="social-link" aria-label="VK" target="_blank" rel="noopener noreferrer">💬</a>
+                            <a href="https://youtube.com/@technostore" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶️</a>
+                            <a href="https://discord.com" class="social-link" aria-label="Discord" target="_blank" rel="noopener noreferrer">🎮</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form animate-on-scroll" id="contactForm" action="#" method="post">
+                    <h3>Напишите нам</h3>
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="ivan@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" placeholder="Ваш вопрос или пожелание..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Отправить сообщение</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">© 2026 TechnoStore. Все права защищены. Создано с ⚡ для техно-энтузиастов.</p>
+        </div>
+    </footer>
+
+    <!-- MINIMAL JS FOR SCROLL ANIMATIONS & BURGER MENU -->
+    <script>
+        // Scroll animations with IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Burger menu toggle
+        const burger = document.getElementById('burger');
+        const navList = document.getElementById('navList');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navList.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        navList.querySelectorAll('.nav__link').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navList.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                burger.classList.remove('active');
+                navList.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu on click outside
+        document.addEventListener('click', (e) => {
+            if (!navList.classList.contains('active')) return;
+            if (navList.contains(e.target) || burger.contains(e.target)) return;
+            burger.classList.remove('active');
+            navList.classList.remove('active');
+        });
+
+        // Contact form: prevent page reload and show confirmation
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.textContent = 'Спасибо! Ваше сообщение отправлено — мы свяжемся с вами в ближайшее время.';
+                contactForm.reset();
+            });
+        }
+    </script>
+
+</body>
+</html>
